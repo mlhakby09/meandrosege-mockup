@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meandrosege — Renk Karşılaştırması</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;background:#f0f0f0}
+
+/* ── THEME SWITCHER ── */
+.switcher{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:#111;display:flex;align-items:center;gap:8px;padding:10px 24px;
+  box-shadow:0 2px 12px rgba(0,0,0,.4);
+}
+.switcher-label{color:rgba(255,255,255,.4);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-right:4px}
+.theme-btn{
+  padding:7px 20px;border-radius:6px;border:1.5px solid rgba(255,255,255,.15);
+  background:transparent;color:rgba(255,255,255,.6);font-family:'Montserrat',sans-serif;
+  font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+}
+.theme-btn span{font-size:10px;font-weight:400;opacity:.6}
+.theme-btn.active{border-width:2px}
+.theme-btn:hover:not(.active){background:rgba(255,255,255,.06);color:#fff}
+
+/* A: Açık/Ferah */
+#btn-a.active{background:#f0fdf4;border-color:#16a34a;color:#15803d}
+/* B: Sıcak/Yöresel */
+#btn-b.active{background:#292016;border-color:#c8a84b;color:#c8a84b}
+/* C: Yeşil Dominant */
+#btn-c.active{background:#14532d;border-color:#4ade80;color:#4ade80}
+/* D: Minimalist */
+#btn-d.active{background:#e5e7eb;border-color:#374151;color:#111827}
+
+.preview{padding-top:52px}
+
+/* ════════════════ THEME A: Açık / Ferah ════════════════ */
+.theme-a{display:none}
+.theme-a.show{display:block}
+
+/* Announce */
+.ta-ann{background:#f0fdf4;border-bottom:1px solid #bbf7d0;color:#15803d;text-align:center;padding:9px;font-size:12px;font-weight:600}
+.ta-ann strong{font-weight:800}
+/* Header */
+.ta-header{background:#fff;border-bottom:1.5px solid #e5e7eb;padding:0 40px;display:flex;align-items:center;height:70px;gap:24px;position:sticky;top:52px;z-index:100}
+.ta-logo-name{font-size:21px;font-weight:800;color:#14532d;letter-spacing:-.01em}
+.ta-logo-name em{color:#ca8a04;font-style:normal}
+.ta-logo-sub{font-size:9px;color:#9ca3af;text-transform:uppercase;letter-spacing:.14em;font-weight:500}
+.ta-nav a{padding:8px 13px;font-size:13px;font-weight:600;color:#6b7280;text-decoration:none;border-radius:6px;transition:all .15s;cursor:pointer}
+.ta-nav a:hover,.ta-nav a.a{color:#15803d;background:#f0fdf4}
+.ta-search{display:flex;align-items:center;gap:8px;background:#f3f4f6;border:1.5px solid #e5e7eb;border-radius:24px;padding:8px 16px;width:210px}
+.ta-search input{border:none;background:transparent;font-family:'Montserrat',sans-serif;font-size:13px;color:#111;outline:none;width:100%}
+.ta-search input::placeholder{color:#9ca3af}
+.ta-icon-btn{width:40px;height:40px;border-radius:8px;border:1.5px solid #e5e7eb;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#6b7280;transition:all .15s;position:relative}
+.ta-icon-btn:hover{border-color:#16a34a;color:#15803d;background:#f0fdf4}
+.ta-badge{position:absolute;top:-5px;right:-5px;background:#16a34a;color:#fff;width:17px;height:17px;border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* Cat bar */
+.ta-catbar{background:#fff;border-bottom:2px solid #e5e7eb;padding:0 40px;display:flex;overflow-x:auto;scrollbar-width:none}
+.ta-catlink{padding:13px 16px;font-size:13px;font-weight:600;color:#6b7280;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;text-decoration:none}
+.ta-catlink:hover,.ta-catlink.a{color:#15803d;border-bottom-color:#16a34a}
+/* Hero */
+.ta-hero{display:grid;grid-template-columns:1fr 400px;min-height:480px}
+.ta-hero-main{background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 50%,#bbf7d0 100%);display:flex;flex-direction:column;justify-content:center;padding:60px 56px;position:relative;overflow:hidden}
+.ta-hero-main::before{content:'';position:absolute;bottom:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(134,239,172,.3)}
+.ta-eyebrow{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid #bbf7d0;color:#15803d;padding:5px 14px;border-radius:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;width:fit-content;margin-bottom:20px}
+.ta-hero h1{font-size:48px;font-weight:800;color:#14532d;line-height:1.1;letter-spacing:-.025em;margin-bottom:14px}
+.ta-hero h1 span{color:#ca8a04}
+.ta-hero-desc{font-size:15px;color:#15803d;opacity:.75;line-height:1.7;margin-bottom:28px;max-width:440px}
+.ta-btn-primary{background:#16a34a;color:#fff;padding:12px 28px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:all .2s}
+.ta-btn-primary:hover{background:#15803d;transform:translateY(-1px)}
+.ta-btn-out{background:transparent;color:#15803d;padding:11px 22px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;border:1.5px solid #86efac;cursor:pointer;transition:all .2s;margin-left:10px}
+.ta-hero-side{background:#fff;border-left:1px solid #e5e7eb;display:flex;flex-direction:column}
+/* Products */
+.ta-products{background:#f9fafb;padding:48px 40px}
+.ta-sec-title{font-size:20px;font-weight:800;color:#111;letter-spacing:-.02em;margin-bottom:20px}
+.ta-sec-title span{color:#16a34a}
+.ta-pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.ta-pc{background:#fff;border:1.5px solid #e5e7eb;border-radius:10px;overflow:hidden;cursor:pointer;transition:all .2s}
+.ta-pc:hover{box-shadow:0 6px 24px rgba(0,0,0,.1);transform:translateY(-3px);border-color:#86efac}
+.ta-pc-img{height:180px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f0fdf4,#dcfce7);position:relative;color:#16a34a}
+.ta-pc-badge{position:absolute;top:10px;left:10px;background:#16a34a;color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px}
+.ta-pc-body{padding:14px 16px}
+.ta-pc-cat{font-size:10px;font-weight:700;color:#16a34a;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.ta-pc-name{font-size:15px;font-weight:700;color:#111;margin-bottom:10px}
+.ta-pc-foot{display:flex;justify-content:space-between;align-items:center}
+.ta-price{font-size:20px;font-weight:800;color:#111}
+.ta-add{background:#16a34a;color:#fff;border:none;border-radius:6px;padding:8px 14px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+.ta-add:hover{background:#15803d}
+/* Trust */
+.ta-trust{background:#fff;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;display:flex;justify-content:center}
+.ta-ti{display:flex;align-items:center;gap:10px;padding:16px 32px;border-right:1px solid #e5e7eb}
+.ta-ti:last-child{border-right:none}
+.ta-ti-icon{color:#16a34a}
+.ta-ti-title{font-size:13px;font-weight:700}
+.ta-ti-sub{font-size:11px;color:#9ca3af}
+
+
+/* ════════════════ THEME B: Sıcak / Yöresel ════════════════ */
+.theme-b{display:none}
+.theme-b.show{display:block}
+
+.tb-ann{background:#1a1208;color:#c8a84b;text-align:center;padding:9px;font-size:12px;font-weight:600;border-bottom:1px solid #2d2010}
+.tb-ann strong{color:#e8c96b}
+.tb-header{background:#1a1208;padding:0 40px;display:flex;align-items:center;height:70px;gap:24px;position:sticky;top:52px;z-index:100;border-bottom:1px solid #2d2010}
+.tb-logo-name{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.tb-logo-name em{color:#c8a84b;font-style:normal}
+.tb-logo-sub{font-size:9px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.14em}
+.tb-nav a{padding:8px 13px;font-size:13px;font-weight:600;color:rgba(255,255,255,.6);text-decoration:none;border-radius:6px;cursor:pointer;transition:all .15s}
+.tb-nav a:hover,.tb-nav a.a{color:#c8a84b;background:rgba(200,168,75,.1)}
+.tb-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:8px 16px;width:200px}
+.tb-search input{border:none;background:transparent;font-family:'Montserrat',sans-serif;font-size:13px;color:#fff;outline:none;width:100%}
+.tb-search input::placeholder{color:rgba(255,255,255,.3)}
+.tb-icon-btn{width:40px;height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;position:relative}
+.tb-icon-btn:hover{border-color:#c8a84b;color:#c8a84b}
+.tb-badge{position:absolute;top:-5px;right:-5px;background:#c8a84b;color:#1a1208;width:17px;height:17px;border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tb-catbar{background:#221a0c;border-bottom:1px solid #2d2010;padding:0 40px;display:flex;overflow-x:auto;scrollbar-width:none}
+.tb-catlink{padding:12px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,.5);white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.tb-catlink:hover,.tb-catlink.a{color:#c8a84b;border-bottom-color:#c8a84b}
+.tb-hero{display:grid;grid-template-columns:1fr 400px;min-height:480px}
+.tb-hero-main{background:linear-gradient(135deg,#1a1208 0%,#2a1e0e 50%,#0d0a05 100%);display:flex;flex-direction:column;justify-content:center;padding:60px 56px;position:relative;overflow:hidden}
+.tb-hero-main::before{content:'';position:absolute;top:-60px;right:60px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(200,168,75,.15),transparent 70%)}
+.tb-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(200,168,75,.15);border:1px solid rgba(200,168,75,.3);color:#c8a84b;padding:5px 14px;border-radius:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;width:fit-content;margin-bottom:20px}
+.tb-hero h1{font-size:48px;font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.025em;margin-bottom:14px}
+.tb-hero h1 span{color:#c8a84b}
+.tb-hero-desc{font-size:15px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:28px;max-width:440px}
+.tb-btn-primary{background:#c8a84b;color:#1a1208;padding:12px 28px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800;border:none;cursor:pointer;transition:all .2s}
+.tb-btn-primary:hover{background:#e8c96b;transform:translateY(-1px)}
+.tb-btn-out{background:transparent;color:rgba(255,255,255,.7);padding:11px 22px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;border:1.5px solid rgba(255,255,255,.2);cursor:pointer;margin-left:10px}
+.tb-hero-side{background:#1e1509;border-left:1px solid #2d2010;display:flex;flex-direction:column}
+.tb-products{background:#faf8f4;padding:48px 40px}
+.tb-sec-title{font-size:20px;font-weight:800;color:#1a1208;letter-spacing:-.02em;margin-bottom:20px}
+.tb-sec-title span{color:#c8a84b}
+.tb-pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tb-pc{background:#fff;border:1.5px solid #e8e0d0;border-radius:10px;overflow:hidden;cursor:pointer;transition:all .2s}
+.tb-pc:hover{box-shadow:0 6px 24px rgba(0,0,0,.1);transform:translateY(-3px);border-color:#c8a84b}
+.tb-pc-img{height:180px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#faf8f4,#f0e8d8);position:relative;color:#92400e}
+.tb-pc-badge{position:absolute;top:10px;left:10px;background:#c8a84b;color:#1a1208;font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px}
+.tb-pc-body{padding:14px 16px}
+.tb-pc-cat{font-size:10px;font-weight:700;color:#c8a84b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.tb-pc-name{font-size:15px;font-weight:700;color:#1a1208;margin-bottom:10px}
+.tb-pc-foot{display:flex;justify-content:space-between;align-items:center}
+.tb-price{font-size:20px;font-weight:800;color:#1a1208}
+.tb-add{background:#c8a84b;color:#1a1208;border:none;border-radius:6px;padding:8px 14px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:800;cursor:pointer}
+.tb-add:hover{background:#e8c96b}
+.tb-trust{background:#fff;border-top:1px solid #e8e0d0;border-bottom:1px solid #e8e0d0;display:flex;justify-content:center}
+.tb-ti{display:flex;align-items:center;gap:10px;padding:16px 32px;border-right:1px solid #e8e0d0}
+.tb-ti:last-child{border-right:none}
+.tb-ti-icon{color:#c8a84b}
+.tb-ti-title{font-size:13px;font-weight:700}
+.tb-ti-sub{font-size:11px;color:#9ca3af}
+
+
+/* ════════════════ THEME C: Yeşil Dominant ════════════════ */
+.theme-c{display:none}
+.theme-c.show{display:block}
+
+.tc-ann{background:#052e16;color:#4ade80;text-align:center;padding:9px;font-size:12px;font-weight:600}
+.tc-ann strong{color:#86efac}
+.tc-header{background:#14532d;padding:0 40px;display:flex;align-items:center;height:70px;gap:24px;position:sticky;top:52px;z-index:100;border-bottom:1px solid rgba(0,0,0,.15)}
+.tc-logo-name{font-size:21px;font-weight:800;color:#fff;letter-spacing:-.01em}
+.tc-logo-name em{color:#86efac;font-style:normal}
+.tc-logo-sub{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.14em}
+.tc-nav a{padding:8px 13px;font-size:13px;font-weight:600;color:rgba(255,255,255,.7);text-decoration:none;border-radius:6px;cursor:pointer;transition:all .15s}
+.tc-nav a:hover,.tc-nav a.a{color:#fff;background:rgba(255,255,255,.12)}
+.tc-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:24px;padding:8px 16px;width:200px}
+.tc-search input{border:none;background:transparent;font-family:'Montserrat',sans-serif;font-size:13px;color:#fff;outline:none;width:100%}
+.tc-search input::placeholder{color:rgba(255,255,255,.4)}
+.tc-icon-btn{width:40px;height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:transparent;color:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;position:relative}
+.tc-icon-btn:hover{background:rgba(255,255,255,.15);color:#fff}
+.tc-badge{position:absolute;top:-5px;right:-5px;background:#fbbf24;color:#14532d;width:17px;height:17px;border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tc-catbar{background:#166534;border-bottom:1px solid rgba(0,0,0,.1);padding:0 40px;display:flex;overflow-x:auto;scrollbar-width:none}
+.tc-catlink{padding:12px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,.65);white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.tc-catlink:hover,.tc-catlink.a{color:#fff;border-bottom-color:#4ade80}
+.tc-hero{display:grid;grid-template-columns:1fr 400px;min-height:480px}
+.tc-hero-main{background:linear-gradient(135deg,#052e16 0%,#14532d 50%,#166534 100%);display:flex;flex-direction:column;justify-content:center;padding:60px 56px;position:relative;overflow:hidden}
+.tc-hero-main::before{content:'';position:absolute;bottom:-80px;left:50%;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.1),transparent 65%)}
+.tc-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(134,239,172,.15);border:1px solid rgba(134,239,172,.3);color:#86efac;padding:5px 14px;border-radius:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;width:fit-content;margin-bottom:20px}
+.tc-hero h1{font-size:48px;font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.025em;margin-bottom:14px}
+.tc-hero h1 span{color:#86efac}
+.tc-hero-desc{font-size:15px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:28px;max-width:440px}
+.tc-btn-primary{background:#fff;color:#14532d;padding:12px 28px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800;border:none;cursor:pointer;transition:all .2s}
+.tc-btn-primary:hover{background:#f0fdf4;transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.tc-btn-out{background:transparent;color:#fff;padding:11px 22px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;border:1.5px solid rgba(255,255,255,.3);cursor:pointer;margin-left:10px}
+.tc-hero-side{background:#f0fdf4;border-left:1px solid #bbf7d0;display:flex;flex-direction:column}
+.tc-products{background:#f0fdf4;padding:48px 40px}
+.tc-sec-title{font-size:20px;font-weight:800;color:#052e16;letter-spacing:-.02em;margin-bottom:20px}
+.tc-sec-title span{color:#16a34a}
+.tc-pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tc-pc{background:#fff;border:1.5px solid #bbf7d0;border-radius:10px;overflow:hidden;cursor:pointer;transition:all .2s}
+.tc-pc:hover{box-shadow:0 6px 24px rgba(22,101,52,.12);transform:translateY(-3px);border-color:#4ade80}
+.tc-pc-img{height:180px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f0fdf4,#dcfce7);position:relative;color:#16a34a}
+.tc-pc-badge{position:absolute;top:10px;left:10px;background:#15803d;color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px}
+.tc-pc-body{padding:14px 16px}
+.tc-pc-cat{font-size:10px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.tc-pc-name{font-size:15px;font-weight:700;color:#052e16;margin-bottom:10px}
+.tc-pc-foot{display:flex;justify-content:space-between;align-items:center}
+.tc-price{font-size:20px;font-weight:800;color:#052e16}
+.tc-add{background:#15803d;color:#fff;border:none;border-radius:6px;padding:8px 14px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+.tc-add:hover{background:#14532d}
+.tc-trust{background:#fff;border-top:1px solid #bbf7d0;border-bottom:1px solid #bbf7d0;display:flex;justify-content:center}
+.tc-ti{display:flex;align-items:center;gap:10px;padding:16px 32px;border-right:1px solid #bbf7d0}
+.tc-ti:last-child{border-right:none}
+.tc-ti-icon{color:#15803d}
+.tc-ti-title{font-size:13px;font-weight:700}
+.tc-ti-sub{font-size:11px;color:#9ca3af}
+
+
+/* ════════════════ THEME D: Minimalist ════════════════ */
+.theme-d{display:none}
+.theme-d.show{display:block}
+
+.td-ann{background:#1f2937;color:#9ca3af;text-align:center;padding:9px;font-size:12px;font-weight:600}
+.td-ann strong{color:#e5e7eb}
+.td-header{background:#fff;border-bottom:1px solid #e5e7eb;padding:0 40px;display:flex;align-items:center;height:70px;gap:24px;position:sticky;top:52px;z-index:100}
+.td-logo-name{font-size:21px;font-weight:800;color:#111827;letter-spacing:-.01em}
+.td-logo-name em{color:#111827;font-style:normal;border-bottom:3px solid #111827}
+.td-logo-sub{font-size:9px;color:#9ca3af;text-transform:uppercase;letter-spacing:.14em}
+.td-nav a{padding:8px 13px;font-size:13px;font-weight:600;color:#6b7280;text-decoration:none;border-radius:6px;cursor:pointer;transition:all .15s}
+.td-nav a:hover,.td-nav a.a{color:#111827;background:#f3f4f6}
+.td-search{display:flex;align-items:center;gap:8px;background:#f3f4f6;border:1.5px solid #e5e7eb;border-radius:24px;padding:8px 16px;width:200px}
+.td-search input{border:none;background:transparent;font-family:'Montserrat',sans-serif;font-size:13px;color:#111;outline:none;width:100%}
+.td-search input::placeholder{color:#9ca3af}
+.td-icon-btn{width:40px;height:40px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#6b7280;transition:all .15s;position:relative}
+.td-icon-btn:hover{border-color:#111827;color:#111827}
+.td-badge{position:absolute;top:-5px;right:-5px;background:#111827;color:#fff;width:17px;height:17px;border-radius:50%;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.td-catbar{background:#f9fafb;border-bottom:1px solid #e5e7eb;padding:0 40px;display:flex;overflow-x:auto;scrollbar-width:none}
+.td-catlink{padding:12px 16px;font-size:13px;font-weight:600;color:#6b7280;white-space:nowrap;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .15s}
+.td-catlink:hover,.td-catlink.a{color:#111827;border-bottom-color:#111827}
+.td-hero{display:grid;grid-template-columns:1fr 400px;min-height:480px}
+.td-hero-main{background:#1f2937;display:flex;flex-direction:column;justify-content:center;padding:60px 56px;position:relative;overflow:hidden}
+.td-hero-main::before{content:'';position:absolute;top:-40px;right:-40px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.03)}
+.td-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7);padding:5px 14px;border-radius:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;width:fit-content;margin-bottom:20px}
+.td-hero h1{font-size:48px;font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.025em;margin-bottom:14px}
+.td-hero h1 span{color:#fff;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.td-hero-desc{font-size:15px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:28px;max-width:440px}
+.td-btn-primary{background:#fff;color:#111827;padding:12px 28px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:800;border:none;cursor:pointer;transition:all .2s}
+.td-btn-primary:hover{background:#f3f4f6;transform:translateY(-1px)}
+.td-btn-out{background:transparent;color:rgba(255,255,255,.7);padding:11px 22px;border-radius:6px;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;border:1.5px solid rgba(255,255,255,.2);cursor:pointer;margin-left:10px}
+.td-hero-side{background:#fff;border-left:1px solid #e5e7eb;display:flex;flex-direction:column}
+.td-products{background:#f9fafb;padding:48px 40px}
+.td-sec-title{font-size:20px;font-weight:800;color:#111827;letter-spacing:-.02em;margin-bottom:20px}
+.td-sec-title span{color:#111827;border-bottom:3px solid #111827}
+.td-pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.td-pc{background:#fff;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;cursor:pointer;transition:all .2s}
+.td-pc:hover{box-shadow:0 6px 24px rgba(0,0,0,.08);transform:translateY(-3px);border-color:#6b7280}
+.td-pc-img{height:180px;display:flex;align-items:center;justify-content:center;background:#f9fafb;position:relative;color:#374151}
+.td-pc-badge{position:absolute;top:10px;left:10px;background:#1f2937;color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:4px}
+.td-pc-body{padding:14px 16px}
+.td-pc-cat{font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.td-pc-name{font-size:15px;font-weight:700;color:#111827;margin-bottom:10px}
+.td-pc-foot{display:flex;justify-content:space-between;align-items:center}
+.td-price{font-size:20px;font-weight:800;color:#111827}
+.td-add{background:#111827;color:#fff;border:none;border-radius:6px;padding:8px 14px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;cursor:pointer}
+.td-add:hover{background:#374151}
+.td-trust{background:#fff;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;display:flex;justify-content:center}
+.td-ti{display:flex;align-items:center;gap:10px;padding:16px 32px;border-right:1px solid #e5e7eb}
+.td-ti:last-child{border-right:none}
+.td-ti-icon{color:#374151}
+.td-ti-title{font-size:13px;font-weight:700}
+.td-ti-sub{font-size:11px;color:#9ca3af}
+
+/* Shared hero side items */
+.hsi{padding:20px 24px;border-bottom:1px solid;display:flex;align-items:center;gap:14px;cursor:pointer;transition:background .15s}
+.hsi-img2{width:64px;height:64px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid}
+.hsi-cat2{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.hsi-name2{font-size:13px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.hsi-price2{font-size:15px;font-weight:800}
+.hsi-more{padding:16px 24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;cursor:pointer;gap:6px}
+</style>
+</head>
+<body>
+
+<!-- THEME SWITCHER -->
+<div class="switcher">
+  <span class="switcher-label">Renk Teması:</span>
+  <button class="theme-btn active" id="btn-a" onclick="setTheme('a')">
+    A — Açık / Ferah
+    <span>Beyaz header, yeşil-krem</span>
+  </button>
+  <button class="theme-btn" id="btn-b" onclick="setTheme('b')">
+    B — Sıcak / Yöresel
+    <span>Koyu kahve, altın aksan</span>
+  </button>
+  <button class="theme-btn" id="btn-c" onclick="setTheme('c')">
+    C — Yeşil Dominant
+    <span>Koyu yeşil, her yerde</span>
+  </button>
+  <button class="theme-btn" id="btn-d" onclick="setTheme('d')">
+    D — Minimalist
+    <span>Siyah-beyaz, tek aksan</span>
+  </button>
+</div>
+
+<div class="preview">
+
+<!-- ══════ THEME A ══════ -->
+<div class="theme-a show" id="theme-a">
+  <div class="ta-ann">🚚 2.000 TL üzeri <strong>ÜCRETSİZ KARGO</strong> &nbsp;|&nbsp; 🔒 Güvenli Ödeme &nbsp;|&nbsp; ✅ %100 Doğal</div>
+  <div class="ta-header">
+    <div style="flex-shrink:0">
+      <div class="ta-logo-name">meandros<em>ege</em></div>
+      <div class="ta-logo-sub">Ege'nin Doğal Lezzetleri</div>
+    </div>
+    <nav class="ta-nav" style="flex:1;display:flex;justify-content:center;gap:2px">
+      <a class="a">Anasayfa</a><a>Tüm Ürünler</a><a>Zeytinyağı</a><a>Salça & Soslar</a><a>Bal & Reçel</a><a>Kampanyalar</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:8px">
+      <div class="ta-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Ürün ara..."></div>
+      <div class="ta-icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="ta-icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="ta-badge">3</span></div>
+    </div>
+  </div>
+  <div class="ta-catbar">
+    <a class="ta-catlink a">Tümü</a><a class="ta-catlink">Zeytinyağı</a><a class="ta-catlink">Salça & Soslar</a><a class="ta-catlink">Bal & Reçel</a><a class="ta-catlink">Kuru Gıda</a><a class="ta-catlink">Kahvaltılık</a><a class="ta-catlink">Kampanyalar</a>
+  </div>
+  <div class="ta-hero">
+    <div class="ta-hero-main">
+      <div class="ta-eyebrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>Yeni Sezon Ürünler</div>
+      <h1>Ege'nin <span>Katkısız</span><br>Lezzetleri</h1>
+      <p class="ta-hero-desc">Doğrudan üreticiden sofranıza. Her ürün doğal yöntemlerle, katkısız üretilir.</p>
+      <div><button class="ta-btn-primary">Alışverişe Başla →</button><button class="ta-btn-out">Hakkımızda</button></div>
+      <div style="display:flex;gap:32px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(22,101,52,.15)">
+        <div><div style="font-size:24px;font-weight:800;color:#14532d">500+</div><div style="font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Müşteri</div></div>
+        <div><div style="font-size:24px;font-weight:800;color:#14532d">40+</div><div style="font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Ürün</div></div>
+        <div><div style="font-size:24px;font-weight:800;color:#14532d">4.9★</div><div style="font-size:10px;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Puan</div></div>
+      </div>
+    </div>
+    <div class="ta-hero-side">
+      <div style="background:#f0fdf4;padding:12px 20px;text-align:center;font-size:11px;font-weight:700;color:#15803d;border-bottom:1px solid #bbf7d0;text-transform:uppercase;letter-spacing:.06em">🔥 Haftanın Öne Çıkanları</div>
+      <div class="hsi" style="border-color:#e5e7eb" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'"><div class="hsi-img2" style="background:#f0fdf4;border-color:#bbf7d0;color:#16a34a"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(-25 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(25 12 12)"/></svg></div><div><div class="hsi-cat2" style="color:#16a34a">Zeytinyağı</div><div class="hsi-name2" style="color:#111">Natürel Sızma Zeytinyağı</div><div class="hsi-price2" style="color:#14532d">₺ 320</div></div></div>
+      <div class="hsi" style="border-color:#e5e7eb" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'"><div class="hsi-img2" style="background:#fff5f0;border-color:#fca5a5;color:#c0392b"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/></svg></div><div><div class="hsi-cat2" style="color:#16a34a">Salça</div><div class="hsi-name2" style="color:#111">Domates Salçası</div><div class="hsi-price2" style="color:#14532d">₺ 85</div></div></div>
+      <div class="hsi" style="border-color:#e5e7eb" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'"><div class="hsi-img2" style="background:#fffbeb;border-color:#fde68a;color:#ca8a04"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="hsi-cat2" style="color:#16a34a">Bal</div><div class="hsi-name2" style="color:#111">Ham Çiçek Balı</div><div class="hsi-price2" style="color:#14532d">₺ 145</div></div></div>
+      <div class="hsi-more" style="color:#16a34a;border-top:1px solid #e5e7eb">Tüm ürünleri gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+  </div>
+  <div class="ta-trust"><div class="ta-ti"><div class="ta-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="ta-ti-title">Hızlı Kargo</div><div class="ta-ti-sub">24 saatte kargoda</div></div></div><div class="ta-ti"><div class="ta-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="ta-ti-title">Güvenli Ödeme</div><div class="ta-ti-sub">256-bit SSL</div></div></div><div class="ta-ti"><div class="ta-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></div><div><div class="ta-ti-title">%100 Doğal</div><div class="ta-ti-sub">Katkı maddesi yok</div></div></div><div class="ta-ti"><div class="ta-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.53"/></svg></div><div><div class="ta-ti-title">Kolay İade</div><div class="ta-ti-sub">14 gün garanti</div></div></div></div>
+  <div class="ta-products"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><div class="ta-sec-title">Öne Çıkan <span>Ürünler</span></div><a style="font-size:13px;font-weight:600;color:#16a34a;cursor:pointer">Tümünü Gör →</a></div><div class="ta-pgrid"><div class="ta-pc"><div class="ta-pc-img"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(-25 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(25 12 12)"/></svg><div class="ta-pc-badge">Çok Satan</div></div><div class="ta-pc-body"><div class="ta-pc-cat">Zeytinyağı</div><div class="ta-pc-name">Sızma Zeytinyağı</div><div class="ta-pc-foot"><div class="ta-price">₺ 320</div><button class="ta-add">+ Ekle</button></div></div></div><div class="ta-pc"><div class="ta-pc-img" style="background:linear-gradient(145deg,#fff5f0,#fde8dc);color:#c0392b"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/></svg></div><div class="ta-pc-body"><div class="ta-pc-cat">Salça</div><div class="ta-pc-name">Domates Salçası</div><div class="ta-pc-foot"><div class="ta-price">₺ 85</div><button class="ta-add">+ Ekle</button></div></div></div><div class="ta-pc"><div class="ta-pc-img" style="background:linear-gradient(145deg,#fffbeb,#fef3c7);color:#ca8a04"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="ta-pc-body"><div class="ta-pc-cat">Bal</div><div class="ta-pc-name">Ham Çiçek Balı</div><div class="ta-pc-foot"><div class="ta-price">₺ 145</div><button class="ta-add">+ Ekle</button></div></div></div><div class="ta-pc"><div class="ta-pc-img"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></div><div class="ta-pc-body"><div class="ta-pc-cat">Kuru Gıda</div><div class="ta-pc-name">Organik Kekik</div><div class="ta-pc-foot"><div class="ta-price">₺ 45</div><button class="ta-add">+ Ekle</button></div></div></div></div></div>
+</div><!-- /theme-a -->
+
+<!-- ══════ THEME B ══════ -->
+<div class="theme-b" id="theme-b">
+  <div class="tb-ann">🚚 2.000 TL üzeri <strong>ÜCRETSİZ KARGO</strong> &nbsp;|&nbsp; 🔒 Güvenli Ödeme</div>
+  <div class="tb-header">
+    <div style="flex-shrink:0"><div class="tb-logo-name">meandros<em>ege</em></div><div class="tb-logo-sub">Ege'nin Doğal Lezzetleri</div></div>
+    <nav class="tb-nav" style="flex:1;display:flex;justify-content:center;gap:2px"><a class="a">Anasayfa</a><a>Tüm Ürünler</a><a>Zeytinyağı</a><a>Salça & Soslar</a><a>Bal & Reçel</a><a>Kampanyalar</a></nav>
+    <div style="display:flex;align-items:center;gap:8px"><div class="tb-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Ürün ara..."></div><div class="tb-icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="tb-icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="tb-badge">3</span></div></div>
+  </div>
+  <div class="tb-catbar"><a class="tb-catlink a">Tümü</a><a class="tb-catlink">Zeytinyağı</a><a class="tb-catlink">Salça & Soslar</a><a class="tb-catlink">Bal & Reçel</a><a class="tb-catlink">Kuru Gıda</a><a class="tb-catlink">Kahvaltılık</a><a class="tb-catlink">Kampanyalar</a></div>
+  <div class="tb-hero">
+    <div class="tb-hero-main">
+      <div class="tb-eyebrow">⭐ Yeni Sezon Ürünler</div>
+      <h1>Ege'nin <span>Katkısız</span><br>Lezzetleri</h1>
+      <p class="tb-hero-desc">Doğrudan üreticiden sofranıza. Her ürün doğal yöntemlerle, katkısız üretilir.</p>
+      <div><button class="tb-btn-primary">Alışverişe Başla →</button><button class="tb-btn-out">Hakkımızda</button></div>
+      <div style="display:flex;gap:32px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(200,168,75,.15)"><div><div style="font-size:24px;font-weight:800;color:#c8a84b">500+</div><div style="font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Müşteri</div></div><div><div style="font-size:24px;font-weight:800;color:#c8a84b">40+</div><div style="font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Ürün</div></div><div><div style="font-size:24px;font-weight:800;color:#c8a84b">4.9★</div><div style="font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Puan</div></div></div>
+    </div>
+    <div class="tb-hero-side">
+      <div style="background:#2d2010;padding:12px 20px;text-align:center;font-size:11px;font-weight:700;color:#c8a84b;border-bottom:1px solid #3d2e18;text-transform:uppercase;letter-spacing:.06em">🔥 Haftanın Öne Çıkanları</div>
+      <div class="hsi" style="border-color:#2d2010;background:#1e1509" onmouseover="this.style.background='#251a0a'" onmouseout="this.style.background='#1e1509'"><div class="hsi-img2" style="background:#2d2010;border-color:#3d2e18;color:#c8a84b"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(-25 12 12)"/></svg></div><div><div class="hsi-cat2" style="color:#c8a84b">Zeytinyağı</div><div class="hsi-name2" style="color:#fff">Sızma Zeytinyağı</div><div class="hsi-price2" style="color:#c8a84b">₺ 320</div></div></div>
+      <div class="hsi" style="border-color:#2d2010;background:#1e1509" onmouseover="this.style.background='#251a0a'" onmouseout="this.style.background='#1e1509'"><div class="hsi-img2" style="background:#2d2010;border-color:#3d2e18;color:#e8c96b"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/></svg></div><div><div class="hsi-cat2" style="color:#c8a84b">Salça</div><div class="hsi-name2" style="color:#fff">Domates Salçası</div><div class="hsi-price2" style="color:#c8a84b">₺ 85</div></div></div>
+      <div class="hsi" style="border-color:#2d2010;background:#1e1509" onmouseover="this.style.background='#251a0a'" onmouseout="this.style.background='#1e1509'"><div class="hsi-img2" style="background:#2d2010;border-color:#3d2e18;color:#e8c96b"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="hsi-cat2" style="color:#c8a84b">Bal</div><div class="hsi-name2" style="color:#fff">Ham Çiçek Balı</div><div class="hsi-price2" style="color:#c8a84b">₺ 145</div></div></div>
+      <div class="hsi-more" style="color:#c8a84b;background:#221a0c;border-top:1px solid #2d2010">Tüm ürünleri gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+  </div>
+  <div class="tb-trust"><div class="tb-ti"><div class="tb-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="tb-ti-title">Hızlı Kargo</div><div class="tb-ti-sub">24 saatte kargoda</div></div></div><div class="tb-ti"><div class="tb-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="tb-ti-title">Güvenli Ödeme</div><div class="tb-ti-sub">256-bit SSL</div></div></div><div class="tb-ti"><div class="tb-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></div><div><div class="tb-ti-title">%100 Doğal</div><div class="tb-ti-sub">Katkı maddesi yok</div></div></div><div class="tb-ti"><div class="tb-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.53"/></svg></div><div><div class="tb-ti-title">Kolay İade</div><div class="tb-ti-sub">14 gün garanti</div></div></div></div>
+  <div class="tb-products"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><div class="tb-sec-title">Öne Çıkan <span>Ürünler</span></div><a style="font-size:13px;font-weight:600;color:#c8a84b;cursor:pointer">Tümünü Gör →</a></div><div class="tb-pgrid"><div class="tb-pc"><div class="tb-pc-img"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(-25 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(25 12 12)"/></svg><div class="tb-pc-badge">Çok Satan</div></div><div class="tb-pc-body"><div class="tb-pc-cat">Zeytinyağı</div><div class="tb-pc-name">Sızma Zeytinyağı</div><div class="tb-pc-foot"><div class="tb-price">₺ 320</div><button class="tb-add">+ Ekle</button></div></div></div><div class="tb-pc"><div class="tb-pc-img" style="background:linear-gradient(145deg,#faf5eb,#f0e8d4);color:#92400e"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/></svg></div><div class="tb-pc-body"><div class="tb-pc-cat">Salça</div><div class="tb-pc-name">Domates Salçası</div><div class="tb-pc-foot"><div class="tb-price">₺ 85</div><button class="tb-add">+ Ekle</button></div></div></div><div class="tb-pc"><div class="tb-pc-img" style="background:linear-gradient(145deg,#faf5eb,#f0e8d4);color:#c8a84b"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="tb-pc-body"><div class="tb-pc-cat">Bal</div><div class="tb-pc-name">Ham Çiçek Balı</div><div class="tb-pc-foot"><div class="tb-price">₺ 145</div><button class="tb-add">+ Ekle</button></div></div></div><div class="tb-pc"><div class="tb-pc-img" style="background:linear-gradient(145deg,#faf5eb,#f0e8d4);color:#65a30d"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></div><div class="tb-pc-body"><div class="tb-pc-cat">Kuru Gıda</div><div class="tb-pc-name">Organik Kekik</div><div class="tb-pc-foot"><div class="tb-price">₺ 45</div><button class="tb-add">+ Ekle</button></div></div></div></div></div>
+</div><!-- /theme-b -->
+
+<!-- ══════ THEME C ══════ -->
+<div class="theme-c" id="theme-c">
+  <div class="tc-ann">🚚 2.000 TL üzeri <strong>ÜCRETSİZ KARGO</strong> &nbsp;|&nbsp; ✅ %100 Doğal & Katkısız</div>
+  <div class="tc-header">
+    <div style="flex-shrink:0"><div class="tc-logo-name">meandros<em>ege</em></div><div class="tc-logo-sub">Ege'nin Doğal Lezzetleri</div></div>
+    <nav class="tc-nav" style="flex:1;display:flex;justify-content:center;gap:2px"><a class="a">Anasayfa</a><a>Tüm Ürünler</a><a>Zeytinyağı</a><a>Salça & Soslar</a><a>Bal & Reçel</a><a>Kampanyalar</a></nav>
+    <div style="display:flex;align-items:center;gap:8px"><div class="tc-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Ürün ara..."></div><div class="tc-icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="tc-icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="tc-badge">3</span></div></div>
+  </div>
+  <div class="tc-catbar"><a class="tc-catlink a">Tümü</a><a class="tc-catlink">Zeytinyağı</a><a class="tc-catlink">Salça & Soslar</a><a class="tc-catlink">Bal & Reçel</a><a class="tc-catlink">Kuru Gıda</a><a class="tc-catlink">Kahvaltılık</a><a class="tc-catlink">Kampanyalar</a></div>
+  <div class="tc-hero">
+    <div class="tc-hero-main">
+      <div class="tc-eyebrow"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg>Yeni Sezon Ürünler</div>
+      <h1>Ege'nin <span>Katkısız</span><br>Lezzetleri</h1>
+      <p class="tc-hero-desc">Doğrudan üreticiden sofranıza. Her ürün doğal yöntemlerle, katkısız üretilir.</p>
+      <div><button class="tc-btn-primary">Alışverişe Başla →</button><button class="tc-btn-out">Hakkımızda</button></div>
+      <div style="display:flex;gap:32px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(134,239,172,.15)"><div><div style="font-size:24px;font-weight:800;color:#4ade80">500+</div><div style="font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Müşteri</div></div><div><div style="font-size:24px;font-weight:800;color:#4ade80">40+</div><div style="font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Ürün</div></div><div><div style="font-size:24px;font-weight:800;color:#4ade80">4.9★</div><div style="font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Puan</div></div></div>
+    </div>
+    <div class="tc-hero-side">
+      <div style="background:#166534;padding:12px 20px;text-align:center;font-size:11px;font-weight:700;color:#86efac;border-bottom:1px solid rgba(0,0,0,.12);text-transform:uppercase;letter-spacing:.06em">🔥 Haftanın Öne Çıkanları</div>
+      <div class="hsi" style="border-color:#bbf7d0;background:#fff" onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='#fff'"><div class="hsi-img2" style="background:#f0fdf4;border-color:#bbf7d0;color:#15803d"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(-25 12 12)"/></svg></div><div><div class="hsi-cat2" style="color:#15803d">Zeytinyağı</div><div class="hsi-name2" style="color:#052e16">Sızma Zeytinyağı</div><div class="hsi-price2" style="color:#14532d">₺ 320</div></div></div>
+      <div class="hsi" style="border-color:#bbf7d0;background:#fff" onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='#fff'"><div class="hsi-img2" style="background:#fff5f0;border-color:#fca5a5;color:#c0392b"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/></svg></div><div><div class="hsi-cat2" style="color:#15803d">Salça</div><div class="hsi-name2" style="color:#052e16">Domates Salçası</div><div class="hsi-price2" style="color:#14532d">₺ 85</div></div></div>
+      <div class="hsi" style="border-color:#bbf7d0;background:#fff" onmouseover="this.style.background='#f0fdf4'" onmouseout="this.style.background='#fff'"><div class="hsi-img2" style="background:#fffbeb;border-color:#fde68a;color:#ca8a04"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="hsi-cat2" style="color:#15803d">Bal</div><div class="hsi-name2" style="color:#052e16">Ham Çiçek Balı</div><div class="hsi-price2" style="color:#14532d">₺ 145</div></div></div>
+      <div class="hsi-more" style="color:#15803d;border-top:1px solid #bbf7d0;background:#f0fdf4">Tüm ürünleri gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+  </div>
+  <div class="tc-trust"><div class="tc-ti"><div class="tc-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="tc-ti-title">Hızlı Kargo</div><div class="tc-ti-sub">24 saatte kargoda</div></div></div><div class="tc-ti"><div class="tc-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="tc-ti-title">Güvenli Ödeme</div><div class="tc-ti-sub">256-bit SSL</div></div></div><div class="tc-ti"><div class="tc-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></div><div><div class="tc-ti-title">%100 Doğal</div><div class="tc-ti-sub">Katkı maddesi yok</div></div></div><div class="tc-ti"><div class="tc-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.53"/></svg></div><div><div class="tc-ti-title">Kolay İade</div><div class="tc-ti-sub">14 gün garanti</div></div></div></div>
+  <div class="tc-products"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><div class="tc-sec-title">Öne Çıkan <span>Ürünler</span></div><a style="font-size:13px;font-weight:600;color:#16a34a;cursor:pointer">Tümünü Gör →</a></div><div class="tc-pgrid"><div class="tc-pc"><div class="tc-pc-img"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(-25 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(25 12 12)"/></svg><div class="tc-pc-badge">Çok Satan</div></div><div class="tc-pc-body"><div class="tc-pc-cat">Zeytinyağı</div><div class="tc-pc-name">Sızma Zeytinyağı</div><div class="tc-pc-foot"><div class="tc-price">₺ 320</div><button class="tc-add">+ Ekle</button></div></div></div><div class="tc-pc"><div class="tc-pc-img" style="background:linear-gradient(145deg,#fff5f0,#fde8dc);color:#c0392b"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/></svg></div><div class="tc-pc-body"><div class="tc-pc-cat">Salça</div><div class="tc-pc-name">Domates Salçası</div><div class="tc-pc-foot"><div class="tc-price">₺ 85</div><button class="tc-add">+ Ekle</button></div></div></div><div class="tc-pc"><div class="tc-pc-img" style="background:linear-gradient(145deg,#fffbeb,#fef3c7);color:#ca8a04"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="tc-pc-body"><div class="tc-pc-cat">Bal</div><div class="tc-pc-name">Ham Çiçek Balı</div><div class="tc-pc-foot"><div class="tc-price">₺ 145</div><button class="tc-add">+ Ekle</button></div></div></div><div class="tc-pc"><div class="tc-pc-img"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></div><div class="tc-pc-body"><div class="tc-pc-cat">Kuru Gıda</div><div class="tc-pc-name">Organik Kekik</div><div class="tc-pc-foot"><div class="tc-price">₺ 45</div><button class="tc-add">+ Ekle</button></div></div></div></div></div>
+</div><!-- /theme-c -->
+
+<!-- ══════ THEME D ══════ -->
+<div class="theme-d" id="theme-d">
+  <div class="td-ann">🚚 2.000 TL üzeri <strong>ÜCRETSİZ KARGO</strong> &nbsp;|&nbsp; 🔒 256-bit SSL Güvenli Ödeme</div>
+  <div class="td-header">
+    <div style="flex-shrink:0"><div class="td-logo-name">meandros<em>ege</em></div><div class="td-logo-sub">Ege'nin Doğal Lezzetleri</div></div>
+    <nav class="td-nav" style="flex:1;display:flex;justify-content:center;gap:2px"><a class="a">Anasayfa</a><a>Tüm Ürünler</a><a>Zeytinyağı</a><a>Salça & Soslar</a><a>Bal & Reçel</a><a>Kampanyalar</a></nav>
+    <div style="display:flex;align-items:center;gap:8px"><div class="td-search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input placeholder="Ürün ara..."></div><div class="td-icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="td-icon-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span class="td-badge">3</span></div></div>
+  </div>
+  <div class="td-catbar"><a class="td-catlink a">Tümü</a><a class="td-catlink">Zeytinyağı</a><a class="td-catlink">Salça & Soslar</a><a class="td-catlink">Bal & Reçel</a><a class="td-catlink">Kuru Gıda</a><a class="td-catlink">Kahvaltılık</a><a class="td-catlink">Kampanyalar</a></div>
+  <div class="td-hero">
+    <div class="td-hero-main">
+      <div class="td-eyebrow">— Yeni Sezon Ürünler</div>
+      <h1>Ege'nin <span>Katkısız</span><br>Lezzetleri</h1>
+      <p class="td-hero-desc">Doğrudan üreticiden sofranıza. Her ürün doğal yöntemlerle, katkısız üretilir.</p>
+      <div><button class="td-btn-primary">Alışverişe Başla →</button><button class="td-btn-out">Hakkımızda</button></div>
+      <div style="display:flex;gap:32px;margin-top:40px;padding-top:28px;border-top:1px solid rgba(255,255,255,.08)"><div><div style="font-size:24px;font-weight:800;color:#fff">500+</div><div style="font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Müşteri</div></div><div><div style="font-size:24px;font-weight:800;color:#fff">40+</div><div style="font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Ürün</div></div><div><div style="font-size:24px;font-weight:800;color:#fff">4.9★</div><div style="font-size:10px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px">Puan</div></div></div>
+    </div>
+    <div class="td-hero-side">
+      <div style="background:#f3f4f6;padding:12px 20px;text-align:center;font-size:11px;font-weight:700;color:#374151;border-bottom:1px solid #e5e7eb;text-transform:uppercase;letter-spacing:.06em">Haftanın Öne Çıkanları</div>
+      <div class="hsi" style="border-color:#e5e7eb;background:#fff" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'"><div class="hsi-img2" style="background:#f3f4f6;border-color:#e5e7eb;color:#374151"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(-25 12 12)"/></svg></div><div><div class="hsi-cat2" style="color:#6b7280">Zeytinyağı</div><div class="hsi-name2" style="color:#111">Sızma Zeytinyağı</div><div class="hsi-price2" style="color:#111">₺ 320</div></div></div>
+      <div class="hsi" style="border-color:#e5e7eb;background:#fff" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'"><div class="hsi-img2" style="background:#f3f4f6;border-color:#e5e7eb;color:#374151"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8"/></svg></div><div><div class="hsi-cat2" style="color:#6b7280">Salça</div><div class="hsi-name2" style="color:#111">Domates Salçası</div><div class="hsi-price2" style="color:#111">₺ 85</div></div></div>
+      <div class="hsi" style="border-color:#e5e7eb;background:#fff" onmouseover="this.style.background='#f9fafb'" onmouseout="this.style.background='#fff'"><div class="hsi-img2" style="background:#f3f4f6;border-color:#e5e7eb;color:#374151"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div><div class="hsi-cat2" style="color:#6b7280">Bal</div><div class="hsi-name2" style="color:#111">Ham Çiçek Balı</div><div class="hsi-price2" style="color:#111">₺ 145</div></div></div>
+      <div class="hsi-more" style="color:#374151;border-top:1px solid #e5e7eb;background:#f9fafb">Tüm ürünleri gör <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+    </div>
+  </div>
+  <div class="td-trust"><div class="td-ti"><div class="td-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="td-ti-title">Hızlı Kargo</div><div class="td-ti-sub">24 saatte kargoda</div></div></div><div class="td-ti"><div class="td-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="td-ti-title">Güvenli Ödeme</div><div class="td-ti-sub">256-bit SSL</div></div></div><div class="td-ti"><div class="td-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></div><div><div class="td-ti-title">%100 Doğal</div><div class="td-ti-sub">Katkı maddesi yok</div></div></div><div class="td-ti"><div class="td-ti-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.53"/></svg></div><div><div class="td-ti-title">Kolay İade</div><div class="td-ti-sub">14 gün garanti</div></div></div></div>
+  <div class="td-products"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px"><div class="td-sec-title">Öne Çıkan <span>Ürünler</span></div><a style="font-size:13px;font-weight:600;color:#374151;cursor:pointer">Tümünü Gör →</a></div><div class="td-pgrid"><div class="td-pc"><div class="td-pc-img"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(-25 12 12)"/><ellipse cx="12" cy="12" rx="4" ry="10" transform="rotate(25 12 12)"/></svg><div class="td-pc-badge">Çok Satan</div></div><div class="td-pc-body"><div class="td-pc-cat">Zeytinyağı</div><div class="td-pc-name">Sızma Zeytinyağı</div><div class="td-pc-foot"><div class="td-price">₺ 320</div><button class="td-add">+ Ekle</button></div></div></div><div class="td-pc"><div class="td-pc-img"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="9"/></svg></div><div class="td-pc-body"><div class="td-pc-cat">Salça</div><div class="td-pc-name">Domates Salçası</div><div class="td-pc-foot"><div class="td-price">₺ 85</div><button class="td-add">+ Ekle</button></div></div></div><div class="td-pc"><div class="td-pc-img"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="td-pc-body"><div class="td-pc-cat">Bal</div><div class="td-pc-name">Ham Çiçek Balı</div><div class="td-pc-foot"><div class="td-price">₺ 145</div><button class="td-add">+ Ekle</button></div></div></div><div class="td-pc"><div class="td-pc-img"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/></svg></div><div class="td-pc-body"><div class="td-pc-cat">Kuru Gıda</div><div class="td-pc-name">Organik Kekik</div><div class="td-pc-foot"><div class="td-price">₺ 45</div><button class="td-add">+ Ekle</button></div></div></div></div></div>
+</div><!-- /theme-d -->
+
+</div><!-- /preview -->
+
+<script>
+function setTheme(t){
+  ['a','b','c','d'].forEach(x=>{
+    document.getElementById('theme-'+x).classList.remove('show');
+    document.getElementById('btn-'+x).classList.remove('active');
+  });
+  document.getElementById('theme-'+t).classList.add('show');
+  document.getElementById('btn-'+t).classList.add('active');
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
