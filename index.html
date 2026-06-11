@@ -313,6 +313,108 @@ footer{background:var(--dark);padding:52px 40px 28px}
 
 .related{padding:48px 40px;background:#fff;border-top:1px solid var(--border)}
 .related h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:20px}
+
+/* ════════════ MOBILE RESPONSIVE ════════════ */
+@media(max-width:768px){
+
+  /* Page nav */
+  .pnav{padding:0 12px;gap:4px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .pnav span{display:none}
+  .pnav button{padding:8px 12px;font-size:11px;flex-shrink:0}
+
+  /* Topbar gizle */
+  .topbar{display:none!important}
+
+  /* Announcement */
+  .ann{font-size:10px;padding:7px 10px;white-space:nowrap;overflow-x:auto;text-align:left}
+
+  /* Header — nav ve arama gizle */
+  header{padding:0 14px!important;height:58px!important;gap:10px!important}
+  .h-nav{display:none!important}
+  .search{display:none!important}
+  .logo-main{font-size:17px!important}
+
+  /* Catbar */
+  .catbar{padding:0 8px!important}
+
+  /* Hero — tek kolon */
+  .hero{grid-template-columns:1fr!important;min-height:unset!important}
+  .hero-side{display:none!important}
+  .hero-main{padding:30px 18px!important}
+  .hero-content h1{font-size:28px!important}
+  .hero-desc{font-size:13px!important}
+  .hero-btns{flex-wrap:wrap!important;gap:8px!important}
+  .hero-stats{gap:20px!important}
+
+  /* Trust strip — 2x2 */
+  .trust-strip{flex-wrap:wrap!important}
+  .trust-item{width:50%!important;padding:12px 14px!important;border-right:none!important;border-bottom:1px solid var(--border)!important}
+  .trust-item:nth-child(odd){border-right:1px solid var(--border)!important}
+
+  /* Section padding */
+  .sec{padding-left:14px!important;padding-right:14px!important}
+  .sec-hd{margin-bottom:14px!important}
+  .sec-title{font-size:18px!important}
+
+  /* Categories showcase */
+  .cat-showcase{grid-template-columns:repeat(3,1fr)!important;gap:8px!important;padding:0 14px 24px!important}
+  .cat-box{padding:14px 10px!important}
+  .cb-icon{width:48px!important;height:48px!important}
+  .cb-name{font-size:11px!important}
+  .cb-cnt{font-size:10px!important}
+
+  /* Products grid — 2 kolon */
+  .pgrid4,.pgrid3{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+  .pc-img{height:130px!important}
+  .pc-body{padding:10px 12px!important}
+  .pc-name{font-size:13px!important}
+  .pc-price{font-size:16px!important}
+  .pc-add{font-size:11px!important;padding:8px 10px!important}
+
+  /* Banner strip */
+  .banner-strip{grid-template-columns:1fr!important}
+  .banner{padding:28px 20px!important}
+  .banner-title{font-size:20px!important}
+
+  /* Story section */
+  .story{flex-direction:column!important}
+  .story-img{width:100%!important;height:200px!important;border-radius:0!important}
+  .story-body{padding:28px 18px!important}
+  .story-body h2{font-size:20px!important}
+
+  /* Reviews */
+  .reviews{padding:28px 14px!important}
+  .rev-grid{grid-template-columns:1fr!important}
+
+  /* Newsletter */
+  .nl{padding:36px 18px!important}
+  .nl-title{font-size:20px!important}
+  .nl-form{flex-direction:column!important;gap:8px!important}
+  .nl-input,.nl-btn{width:100%!important;border-radius:6px!important}
+
+  /* Products page layout */
+  .prods-layout{grid-template-columns:1fr!important;padding:0 14px!important}
+  .prods-sidebar{display:none!important}
+  .prods-header{padding:14px!important;flex-wrap:wrap!important;gap:8px!important}
+
+  /* Detail page */
+  .d-layout{grid-template-columns:1fr!important;padding:0!important}
+  .d-gallery{height:260px!important;border-radius:0!important}
+  .d-info{padding:20px 16px!important}
+  .d-price{font-size:32px!important}
+  .d-attrs{grid-template-columns:1fr 1fr!important}
+  .tabs-bar{padding:0 14px!important;overflow-x:auto!important;scrollbar-width:none!important}
+  .tab-content{padding:20px 14px!important}
+  .ing-grid{grid-template-columns:1fr 1fr!important}
+  .breadcrumb{padding:10px 14px!important}
+  .related{padding:28px 14px!important}
+  .related h2{font-size:18px!important}
+
+  /* Footer */
+  footer{padding:32px 14px 20px!important}
+  .foot-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}
+  .foot-bottom{flex-direction:column!important;gap:8px!important;text-align:center!important}
+}
 </style>
 </head>
 <body>

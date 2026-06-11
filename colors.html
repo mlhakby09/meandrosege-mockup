@@ -269,6 +269,73 @@ body{font-family:'Montserrat',sans-serif;background:#f0f0f0}
 .hsi-name2{font-size:13px;font-weight:700;margin-bottom:4px;line-height:1.3}
 .hsi-price2{font-size:15px;font-weight:800}
 .hsi-more{padding:16px 24px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;cursor:pointer;gap:6px}
+
+/* ════════════ MOBILE RESPONSIVE ════════════ */
+@media(max-width:768px){
+
+  /* Switcher bar — yatay kaydır */
+  .switcher{padding:8px 12px;gap:6px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+  .switcher-label{display:none}
+  .theme-btn{padding:6px 12px;flex-shrink:0;font-size:11px}
+  .theme-btn span{display:none}
+  .preview{padding-top:48px}
+
+  /* Header — nav gizle, arama gizle, sadece logo + ikonlar */
+  .ta-header,.tb-header,.tc-header,.td-header{
+    padding:0 16px;height:58px;gap:12px;
+  }
+  .ta-nav,.tb-nav,.tc-nav,.td-nav{display:none!important}
+  .ta-search,.tb-search,.tc-search,.td-search{display:none!important}
+
+  /* Catbar padding */
+  .ta-catbar,.tb-catbar,.tc-catbar,.td-catbar{padding:0 8px}
+
+  /* Hero — tek kolon, sidebar gizle */
+  .ta-hero,.tb-hero,.tc-hero,.td-hero{
+    grid-template-columns:1fr!important;
+    min-height:unset;
+  }
+  .ta-hero-side,.tb-hero-side,.tc-hero-side,.td-hero-side{display:none!important}
+  .ta-hero-main,.tb-hero-main,.tc-hero-main,.td-hero-main{
+    padding:36px 20px;
+  }
+  .ta-hero h1,.tb-hero h1,.tc-hero h1,.td-hero h1{
+    font-size:30px!important;
+  }
+  .ta-hero-desc,.tb-hero-desc,.tc-hero-desc,.td-hero-desc{
+    font-size:13px!important;
+  }
+  .ta-btn-out,.tb-btn-out,.tc-btn-out,.td-btn-out{
+    margin-left:0!important;margin-top:8px;display:inline-block;
+  }
+
+  /* Products section */
+  .ta-products,.tb-products,.tc-products,.td-products{padding:28px 16px}
+
+  /* Product grid — 2 kolon */
+  .ta-pgrid,.tb-pgrid,.tc-pgrid,.td-pgrid{
+    grid-template-columns:repeat(2,1fr)!important;gap:10px;
+  }
+  .ta-pc-img,.tb-pc-img,.tc-pc-img,.td-pc-img{height:130px}
+  .ta-pc-body,.tb-pc-body,.tc-pc-body,.td-pc-body{padding:10px 12px}
+  .ta-pc-name,.tb-pc-name,.tc-pc-name,.td-pc-name{font-size:13px}
+  .ta-price,.tb-price,.tc-price,.td-price{font-size:16px}
+
+  /* Trust strip — 2x2 */
+  .ta-trust,.tb-trust,.tc-trust,.td-trust{
+    flex-wrap:wrap;justify-content:flex-start;
+  }
+  .ta-ti,.tb-ti,.tc-ti,.td-ti{
+    width:50%;padding:12px 16px;border-right:none!important;
+    border-bottom:1px solid rgba(0,0,0,.07);
+  }
+  .ta-ti:nth-child(odd),.tb-ti:nth-child(odd),.tc-ti:nth-child(odd),.td-ti:nth-child(odd){
+    border-right:1px solid rgba(0,0,0,.07)!important;
+  }
+
+  /* Announcement bar */
+  .ta-ann,.tb-ann,.tc-ann,.td-ann{font-size:11px;padding:7px 10px}
+}
 </style>
 </head>
 <body>
